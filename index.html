@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FT-MSF Drone (Özet) • Kentsel Hata Toleranslı Füzyon Rehberi</title>
+<title>FT-MSF Drone (Tam Metin) • Kentsel Hata Toleranslı Füzyon Rehberi</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f6f0;color:#172e36;font:17px/1.65 system-ui,-apple-system,sans-serif}
@@ -17,6 +17,7 @@ small{font:600 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spaci
 h1,h2,h3{letter-spacing:-.03em;line-height:1.12;margin:12px 0 18px}
 h1{font:normal clamp(36px,5.6vw,66px)/1.06 Georgia,"Times New Roman",serif;max-width:960px}
 h2{font-size:clamp(24px,3.6vw,36px)}
+h3{font-size:clamp(18px,2.4vw,22px);margin-top:24px}
 p{max-width:78ch}
 section{padding:38px 0;border-bottom:1px solid #b5c8c4}
 article{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);gap:28px;align-items:center;background:#112f39;color:#f3faf8;padding:clamp(16px,3vw,30px);border-radius:16px;margin:22px 0}
@@ -29,9 +30,10 @@ input[type=range]{width:100%;margin:6px 0 16px;accent-color:#4ddcb7}
 button,select{font:inherit;max-width:100%;padding:8px 12px;border:1px solid #8fb6ae;border-radius:7px;background:#fff;color:#133640;cursor:pointer}
 button:hover,button[aria-pressed=true]{background:#bbf3e0;border-color:#0b6b5e}
 button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d87538;outline-offset:2px}
-.warn{background:#fdf0e6;border:2px solid #d36d34;border-left:6px solid #d36d34;padding:16px 20px;margin:18px 0;border-radius:6px}
+.info{background:#eaf5f1;border:2px solid #1d7a6c;border-left:6px solid #0e6559;padding:16px 20px;margin:18px 0;border-radius:6px}
+.note{background:#fdf0e6;border-left:4px solid #cc6a2e;padding:12px 16px;margin:14px 0;border-radius:4px;font-size:15px}
 .badge{display:inline-block;padding:2px 8px;border-radius:4px;font:600 12px/1.5 ui-monospace,monospace;vertical-align:middle}
-.badge.ozet{background:#f8d9c4;color:#8c3300}
+.badge.tam{background:#cdeee3;color:#084c42}
 .badge.sim{background:#f8e5d6;color:#9e4714}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .cards div{background:#e3eeea;padding:16px;border-top:3px solid #23746b;border-radius:4px}
@@ -39,7 +41,10 @@ button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px soli
 .formula{background:#e4efea;padding:14px 16px;border-radius:6px;overflow-wrap:anywhere;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;margin:14px 0}
 .flow{font:15px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px 0 6px;border-top:1px solid #416772;margin-top:10px}
 table{border-collapse:collapse;width:100%;margin:18px 0;font-variant-numeric:tabular-nums}
-th,td{border-bottom:1px solid #d2dad6;text-align:left;padding:10px 6px}
+th,td{border-bottom:1px solid #d2dad6;text-align:left;padding:10px 6px;vertical-align:top}
+th{background:#e6f0ed;color:#0e2e36}
+td.num,th.num{text-align:right}
+td.ctr,th.ctr{text-align:center}
 details{background:#fff;border:1px solid #d3dedb;border-radius:6px;padding:14px 18px;margin:10px 0}
 summary{cursor:pointer;font-weight:650}
 .qbox{background:#fff;border:1px solid #d3dedb;border-radius:8px;padding:16px 18px;margin:12px 0}
@@ -59,36 +64,41 @@ footer{padding:26px 0 40px;font-size:15px;overflow-wrap:anywhere}
 </head>
 <body>
 <header>
-  <span>UÇUŞ DEFTERİ &nbsp;/&nbsp; YAYIN 08 <span class="badge ozet">ÖZET</span></span>
-  <a href="https://dspace.lib.cranfield.ac.uk/server/api/core/bitstreams/28e64257-031a-4d06-a607-76ff8143776f/content" target="_blank" rel="noopener">Cranfield Kaydı ↗</a>
+  <span>UÇUŞ DEFTERİ &nbsp;/&nbsp; YAYIN 08 <span class="badge tam">TAM METİN</span></span>
+  <a href="https://dspace.lib.cranfield.ac.uk/handle/1826/18740" target="_blank" rel="noopener">Cranfield DSpace Kaydı ↗</a>
 </header>
 
 <main>
 <section>
-  <small>YAYIN 08 &nbsp;/&nbsp; POSNAV 2022 · TABASSUM, PETRUNİN, RANA · ÖZET REHBERİ</small>
+  <small>YAYIN 08 &nbsp;/&nbsp; POSNAV 2022 · TABASSUM, PETRUNİN, RANA · TAM METİN REHBERİ</small>
   <h1>Kentsel kanyonda hata toleranslı çoklu sensör füzyonu</h1>
-  <div class="warn">
-    <strong>Erişim Kapsamı — Yalnızca Doğrulanmış Özet:</strong> Cranfield DSpace PDF bağlantısı Cloudflare anti-bot doğrulamasıyla korunduğu ve başka açık erişimli resmi kopyası bulunamadığı için tam metne otomatik erişilememiştir. Bu rehberde <strong>makaleye ait hiçbir sayısal tablo veya denklem uydurulmamıştır</strong>. Aşağıdaki etkileşimli deneyler, makalenin ele aldığı <em>FMEA</em> ve <em>hata tespit/izolasyon (FDI)</em> ilkelerini öğreten genel teori tabanlı <strong>eğitsel modellerdir</strong>.
+  <div class="info">
+    <strong>Erişim Kapsamı — Tam Metin Doğrulandı:</strong> Bu rehber, Cranfield DSpace POSNAV 2022 kaydı (<code>handle/1826/18740</code>, Author Accepted Manuscript, CC BY-NC 4.0) üzerinden erişilen tam metne dayanmaktadır. Aşağıdaki <strong>FMEA tabloları (Tablo 1 &amp; Tablo 2)</strong>, <strong>Denklem (1)</strong>, <strong>IMU hata parametreleri (Tablo 3)</strong> ve <strong>RMSE karşılaştırması (Tablo 4)</strong> doğrudan bildiriden aktarılmıştır.
   </div>
-  <p>Tabassum, Petrunin ve Rana (POSNAV 2022, Berlin), kentsel ortamlarda GNSS çoklu yol (multipath) ve görüş hattı dışı (NLOS) engellemeler altında İHA navigasyonunu güvenceye almak için VIO üzerinde <strong>FMEA</strong> yürütmüş ve gevşek bağlı <strong>EKF tabanlı hata toleranslı çoklu sensör füzyonu</strong> önermiştir. Bu bildiri, aynı grubun 2023'te <em>Aerospace</em> dergisinde yayımladığı <a href="https://muhammetarbag.github.io/gru-kf-vio-rehberi/">Yayın 7 (GRU-ESKF VIO)</a> çalışmasının öncülüdür.</p>
+  <p>Tabassum, Petrunin ve Rana (POSNAV 2022, Berlin, 3–4 Kasım 2022), kentsel kanyonlarda GNSS sinyal engellenmesi, çoklu yol (multipath) ve sınırlı uydu görünürlüğü altında paket teslimatı yapan İHA'lar için VIO üzerinde <strong>FTA tabanlı FMEA</strong> yürütmüş; ardından <strong>ORB + RANSAC + ESKF (<code>insfilterErrorState</code>)</strong> omurgasında gevşek bağlı hata toleranslı bir VIO füzyonu önermiştir. MATLAB 2022 Simulink kentsel simülasyonunda VIO, tek başına VO'ya göre konum RMSE'sini <strong>4,67 m'den 0,5974 m'ye (%87,21 azalış)</strong> indirmiştir. Bu bildiri, aynı ekibin 2023 <em>Aerospace</em> makalesinin (<a href="https://muhammetarbag.github.io/gru-kf-vio-rehberi/">Yayın 7 — GRU-ESKF VIO</a>) doğrudan öncülüdür.</p>
   <nav>
-    <a href="#fdi">01 FDI yenilik testi</a>
-    <a href="#fmea">02 FMEA RPN matrisi</a>
-    <a href="#scope">03 Doğrulanan vs. eksik</a>
+    <a href="#fdi">01 ORB+RANSAC+ESKF &amp; FDI</a>
+    <a href="#fmea">02 FMEA Tablo 1–2 &amp; RPN</a>
+    <a href="#results">03 IMU &amp; Gerçek RMSE (Tablo 3–4)</a>
     <a href="#bridge">04 Yayın 7 bağlantısı</a>
     <a href="#quiz">05 Sınav</a>
   </nav>
   <div class="cards">
-    <div><strong>01 / Kentsel GNSS Kırılganlığı</strong>Yüksek binalar uydu görünürlüğünü keser; multipath ve NLOS sahte konum sıçramaları üretir.</div>
-    <div><strong>02 / VIO FMEA Önceliklendirme</strong>Görsel özellik çıkarımı ve eşleştirme hataları, aydınlatma ve doku değişiminde ana arıza kaynağıdır.</div>
-    <div><strong>03 / Hata Toleranslı EKF</strong>Gevşek bağlı EKF çerçevesinde GNSS/VINS/IMU arızalarının tespiti ve yalıtılması hedeflenir.</div>
+    <div><strong>01 / 11 VIO + 5 IMU Arıza Kipi</strong>FTA tabanlı FMEA ile kentsel kanyonda en yüksek riskli görsel arıza olarak <em>özellik çıkarım ve eşleşme hatası</em> önceliklendirildi.</div>
+    <div><strong>02 / ORB + RANSAC + ESKF</strong>Stereo VO hareket kestirimine 3B eşleşme hatası Denklem (1) eklendi; <code>insfilterErrorState</code> ile IMU füzyonu kuruldu.</div>
+    <div><strong>03 / %87,21 RMSE Düşüşü</strong>Çoklu arıza (VO eşleşme hatası + 2 m/s² IMU gürültüsü) altında RMSE 4,67 m'den 0,5974 m'ye düşürüldü.</div>
   </div>
 </section>
 
 <section id="fdi">
-  <small>01 &nbsp;/&nbsp; GENEL FİLTRE TEORİSİ &nbsp; <span class="badge sim">Eğitsel Sayısal Model</span></small>
-  <h2>Ki-kare yenilik testi ile arızalı ölçümü yakalamak</h2>
-  <p>Hata toleranslı bir EKF'de her yeni ölçüm (ör. VO veya GNSS konumu) filtreye alınmadan önce <strong>yenilik (innovation)</strong> vektörü <code>ν = z − Hx̂⁻</code> ile sınanır. Normalize yenilik karesi (NIS) <code>γ = ν² / S</code> belirli bir <code>χ²</code> eşiğini aşarsa ölçüm arızalı sayılır ve izole edilir. Aşağıda eşik, ölçüm sapması ve beklenen gürültü arasındaki <em>yanlış alarm / kaçırılan arıza</em> dengesini deneyebilirsin.</p>
+  <small>01 &nbsp;/&nbsp; ÖNERİLEN MİMARİ &amp; YENİLİK TESTİ &nbsp; <span class="badge sim">Etkileşimli Model</span></small>
+  <h2>ORB + RANSAC + ESKF ve Denklem (1) ile arıza telafisi</h2>
+  <p>Bildiride stereo VO hattı beş adımdan oluşur: <strong>(1) ORB özellik çıkarımı [11]</strong>, <strong>(2) özellik eşleştirme</strong>, <strong>(3) derinlik kestirimi</strong>, <strong>(4) RANSAC [4]</strong> ve <strong>(5) hareket kestirimi</strong>. Özellik eşleştirme sırasında oluşan 3B konum hatası, kamera dönme matrisi <code>R</code> ve öteleme vektörü <code>t</code> kullanılarak hareket kestirim modeline <strong>Denklem (1)</strong> biçiminde eklenir:</p>
+  <div class="formula">
+    <strong>Denklem (1) — 3B Özellik Eşleşme Hatası:</strong><br>
+    [ ΔX<sub>n</sub>, ΔY<sub>n</sub>, ΔZ<sub>n</sub> ]ᵀ = [ X<sub>n</sub>, Y<sub>n</sub>, Z<sub>n</sub> ]ᵀ − R · [ X<sub>n−1</sub>, Y<sub>n−1</sub>, Z<sub>n−1</sub> ]ᵀ + t
+  </div>
+  <p>Bu hata terimi, MATLAB <code>insfilterErrorState</code> tabanlı gevşek bağlı EKF/ESKF çerçevesinde filtrelenmiş durum kovaryansı <code>P<sub>n|n</sub></code> kestirimiyle düzeltilir. Hata durum vektörü; <strong>IMU hatalarını</strong> (konum, hız, yönelim hatası) ve <strong>VO ölçümlerini</strong> (konum ve yönelim hatası) birlikte tutar. Aşağıdaki etkileşimli Ki-kare yenilik testi, EKF güncellemesinde ani ölçüm sıçraması ile yavaş görsel sürüklenme arasındaki farkı görmenizi sağlar.</p>
   <article>
     <div>
       <small>YENİLİK TESTİ &nbsp;/&nbsp; γ = ν² / S vs. EŞİK</small>
@@ -104,8 +114,8 @@ footer{padding:26px 0 40px;font-size:15px;overflow-wrap:anywhere}
       <label>χ² eşiği (1 serbestlik derecesi) <output id="thV"></output></label>
       <input type="range" id="th" min="2.0" max="12.0" step="0.2" value="6.6">
       <div class="flex">
-        <button type="button" id="pSlow">Yavaş sürüklenme</button>
-        <button type="button" id="pJump">Ani NLOS sıçraması</button>
+        <button type="button" id="pSlow">Yavaş VO sürüklenmesi</button>
+        <button type="button" id="pJump">Ani eşleşme/NLOS sıçraması</button>
       </div>
     </div>
   </article>
@@ -113,15 +123,52 @@ footer{padding:26px 0 40px;font-size:15px;overflow-wrap:anywhere}
     Yenilik: ν<sub>k</sub> = z<sub>k</sub> − H x̂<sub>k|k−1</sub> &nbsp;|&nbsp; Yenilik kovaryansı: S<sub>k</sub> = H P<sub>k|k−1</sub> Hᵀ + R<sub>k</sub> &nbsp;|&nbsp; Test istatistiği: γ<sub>k</sub> = ν<sub>k</sub>ᵀ S<sub>k</sub>⁻¹ ν<sub>k</sub> &gt; T<sub>χ²</sub>
   </div>
   <details>
-    <summary>Yavaş artan (ramp) görsel sürüklenme neden ki-kare testinden kaçabilir?</summary>
-    <p>Anlık <code>χ²</code> testi tek bir zaman adımındaki büyük sıçramaları (ör. +5 m GNSS NLOS) kolayca yakalar. Ancak görsel özellik eşleşme hatası her karede 0,15 m gibi küçük ve tutarlı bir sapma eklerse <code>γ<sub>k</sub></code> eşiğin altında kalır; filtre bu sapmayı yavaşça durum kestirimine sindirir. İşte 2023 makalesinde (Yayın 7) zamansal geçmişi izleyen GRU'nun eklenme gerekçesi budur.</p>
+    <summary>Yavaş artan (ramp) görsel sürüklenme neden klasik EKF ve ki-kare testinden kaçabilir?</summary>
+    <p>Anlık <code>χ²</code> testi tek bir zaman adımındaki büyük sıçramaları (ör. +4,5 m GNSS NLOS veya sert aykırı özellik) kolayca yakalar. Ancak görsel özellik eşleşme hatası her karede 0,15 m gibi küçük ve tutarlı bir uzun menzilli sürüklenme [8] eklerse <code>γ<sub>k</sub></code> eşiğin altında kalır; filtre bu sapmayı yavaşça durum kestirimine sindirir. POSNAV 2022'de bu sürüklenme Denklem (1) + ESKF ile bastırılmış, 2023 makalesinde (Yayın 7) ise zamansal geçmişi izleyen GRU modülü eklenmiştir.</p>
   </details>
 </section>
 
 <section id="fmea">
-  <small>02 &nbsp;/&nbsp; FMEA RİSK ÖNCELİKLENDİRME &nbsp; <span class="badge sim">Eğitsel RPN Hesaplayıcı</span></small>
-  <h2>Hangi arıza kipine önce önlem alınır?</h2>
-  <p>FMEA'da her arıza kipi üç 1–10 arası puanla değerlendirilir: <strong>Olasılık (O)</strong>, <strong>Şiddet (S)</strong> ve <strong>Tespit Zorluğu (D)</strong>. Risk Öncelik Sayısı <code>RPN = O × S × D</code> (maksimum 1000) yüksek olan kipler sistem mimarisinde ilk hedeflenir. Aşağıdaki puanlar öğretici örnektir (makalenin özgün RPN tablosu tam metin erişimi olmadığından doğrulanmamıştır).</p>
+  <small>02 &nbsp;/&nbsp; TAM METİN FMEA TABLOLARI &amp; RİSK ÖNCELİKLENDİRME</small>
+  <h2>Bildirideki 11 VIO (Tablo 1) ve 5 IMU (Tablo 2) arıza kipi</h2>
+  <p>Yazarlar GNSS/VIO/LIO referans sistemi için Hata Ağacı Analizi (FTA) tabanlı FMEA yürütmüş [1], görsel bileşenin kentsel kanyonda en kırılgan halka olduğunu tespit ederek literatürden [3] derlenen ve genişletilen <strong>11 görsel navigasyon arıza kipini (Tablo 1)</strong> ile [2] kaynaklı <strong>5 IMU arıza kipini (Tablo 2)</strong> listelemiştir.</p>
+
+  <details open>
+    <summary>Tablo 1 — Görsel Navigasyon Sisteminin 11 derlenmiş arıza kipi (Tam Metin)</summary>
+    <table>
+      <thead><tr><th>#</th><th>Arıza Kipi</th><th>Hata Türü</th><th>Etki</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Özellik konum alanı hatası</td><td>Yeniden izdüşüm hatası</td><td>Yer işareti konumunda ikili ilişkilendirme arızaları oluşabilir.</td></tr>
+        <tr><td>2</td><td><strong>Özellik çıkarım hatası</strong></td><td>Stokastik geometrik hata</td><td>Görüntüden çıkarılan köşe konumunda belirsizlik artar (yüksek risk).</td></tr>
+        <tr><td>3</td><td>Özellik ilişkilendirme hatası</td><td>Geometrik hata</td><td>Özellik çıkarımı sırasında konumlandırma sonuçları belirgin sapma içerir.</td></tr>
+        <tr><td>4</td><td>Özellik alanı gürültüsü</td><td>Konum ve yönelim hatası</td><td>Kamera konumuna ilişkin geometrik ölçümleri etkiler.</td></tr>
+        <tr><td>5</td><td>Yoğunluk alanı sapmaları</td><td>Veri ilişkilendirme hatası</td><td>Aşırı pozlama gibi etkilerle görsel konumlandırma başarımını bozar.</td></tr>
+        <tr><td>6</td><td>Özellik alanı sapmaları</td><td>Veri ilişkilendirme ve özellik eşleşme hatası</td><td>Yer işareti arızaları ciddi navigasyon hatası ve tehlikeli konum doğurur.</td></tr>
+        <tr><td>7</td><td>Konum alanı kovaryans hatası</td><td>Fotometrik gürültü</td><td>Birden fazla yer işaretinde korelasyonlu konum hataları oluşturur.</td></tr>
+        <tr><td>8</td><td>Konum alanı nominal hatası</td><td>Fotometrik hata</td><td>Sensör ile görüntü özellikleri arasındaki ölçümlerde hata üretir.</td></tr>
+        <tr><td>9</td><td>Doğrusallaştırma hatası</td><td>Belirgin sapma ve veri ilişkilendirme hatası</td><td>Doğrusal olmayan optimizasyonda yakınsama başarısızlığına yol açar.</td></tr>
+        <tr><td>10</td><td>Aykırı değer hatası (Outlier)</td><td>Konum hatası</td><td>Uygulanan özellik beklenen konumda değildir.</td></tr>
+        <tr><td>11</td><td>Hareket bulanıklığı</td><td>Fotometrik gürültü</td><td>Sensör ısıl gürültüsü ve mercek bulanıklığına neden olur.</td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <details open>
+    <summary>Tablo 2 — IMU sensörünün 5 derlenmiş arıza kipi (Tam Metin)</summary>
+    <table>
+      <thead><tr><th>#</th><th>IMU Arıza Kipi</th><th>Etki</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Jiroskopta rastgele yürüyüş</td><td>Örnekten örneğe rastgele adımlar navigasyon sisteminde konum hatasına yol açar.</td></tr>
+        <tr><td>2</td><td><strong>İvmeölçerde rastgele yürüyüş</strong></td><td>Ön uç sinyal işleme hatası; navigasyonda kesintiye yol açar (deneyde 2 m/s² enjekte edildi).</td></tr>
+        <tr><td>3</td><td>İvmeölçerde sabit sapma (Bias)</td><td>Zamanla büyüyen konum hatasına neden olur.</td></tr>
+        <tr><td>4</td><td>Jiroskopta sabit sapma (Bias)</td><td>Sistemde açısal sürüklenmeye (angle drift) yol açar.</td></tr>
+        <tr><td>5</td><td>Kalibrasyon hatası</td><td>Kalibrasyon sürecinden doğar, sistemde ek sürüklenme yaratır.</td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <h3>Etkileşimli RPN Önceliklendirme Hesaplayıcısı <span class="badge sim">Eğitsel RPN</span></h3>
+  <p>Bildirideki FMEA niteliksel risk sınıflandırmasını (<code>Olasılık × Şiddet × Tespit Zorluğu = RPN</code>) Tablo 1–2'deki gerçek kipler üzerinde deneyebilirsiniz:</p>
   <article>
     <div>
       <small>SEÇİLİ ARIZA KİPİ &nbsp;/&nbsp; RPN ÇUBUĞU</small>
@@ -130,12 +177,12 @@ footer{padding:26px 0 40px;font-size:15px;overflow-wrap:anywhere}
       <b id="rpnLevel" aria-live="polite"></b>
     </div>
     <div>
-      <label for="modeSel">Örnek İHA arıza kipi</label>
+      <label for="modeSel">Tablo 1–2'den seçili İHA arıza kipi</label>
       <select id="modeSel" style="width:100%;margin:6px 0 14px">
-        <option value="0">VO özellik eşleşme hatası (gölge/parlama)</option>
-        <option value="1">GNSS kentsel NLOS / çoklu yol sıçraması</option>
-        <option value="2">IMU jiroskop sapma (bias) sürüklenmesi</option>
-        <option value="3">Dokusuz duvar — özellik çıkarım kaybı</option>
+        <option value="0">Tablo 1 #2/#6: Özellik çıkarım ve eşleşme hatası (Denklem 1)</option>
+        <option value="1">Tablo 2 #2: İvmeölçer rastgele yürüyüşü (2 m/s² p-p)</option>
+        <option value="2">Tablo 1 #9: Doğrusallaştırma hatası (yakınsama kaybı)</option>
+        <option value="3">Tablo 1 #11: Hareket bulanıklığı (fotometrik gürültü)</option>
       </select>
       <label>Olasılık (O) <output id="oV"></output></label>
       <input type="range" id="oR" min="1" max="10" step="1" value="8">
@@ -147,33 +194,50 @@ footer{padding:26px 0 40px;font-size:15px;overflow-wrap:anywhere}
   </article>
 </section>
 
-<section id="scope">
-  <small>03 &nbsp;/&nbsp; ŞEFFAF ERİŞİM VE DOĞRULAMA TABLOSU</small>
-  <h2>Bu bildiri hakkında ne biliyoruz, neyi bilmiyoruz?</h2>
+<section id="results">
+  <small>03 &nbsp;/&nbsp; MATLAB 2022 SİMÜLASYONU VE GERÇEK DENEY SONUÇLARI</small>
+  <h2>IMU parametreleri (Tablo 3) ve gerçek RMSE karşılaştırması (Tablo 4)</h2>
+  <p>Deneyler <strong>MATLAB 2022 Simulink UAV Toolbox</strong> üzerinde <code>UAV package delivery</code> [5, 6] ABD şehri kentsel kanyon sahnesinde yürütülmüştür. İki adet <code>front-facing camera</code> bloğuyla stereo kamera kurulmuş [7], IMU füzyonu MATLAB <code>insfilterErrorState</code> fonksiyonuyla ilklendirilmiştir. Arıza senaryosunda VO konum kestirimine Denklem (1) + uzun menzilli sürüklenme [8], IMU sinyaline ise <strong>tepeden tepeye 2 m/s²</strong> ivmeölçer rastgele yürüyüş gürültüsü enjekte edilmiştir.</p>
+
+  <h3>Tablo 3 — IMU Sensörü Hata Parametreleri</h3>
   <table>
-    <thead><tr><th>Başlık</th><th>Durum</th><th>Açıklama</th></tr></thead>
+    <thead><tr><th>Ataletsel Sensör</th><th class="ctr">Frekans</th><th>Hata Terimi</th><th class="num">Değer</th></tr></thead>
     <tbody>
-      <tr><td>Künye ve yazarlar</td><td><strong>Doğrulandı</strong></td><td>Tabassum, T.E.; Petrunin, I.; Rana, Z. (Cranfield Univ.), POSNAV 2022, Berlin, Kasım 2022.</td></tr>
-      <tr><td>Problem ve odak</td><td><strong>Doğrulandı</strong></td><td>Kentsel kanyonlarda GNSS multipath/NLOS altında İHA için hata toleranslı çoklu sensör navigasyonu.</td></tr>
-      <tr><td>Yöntem omurgası</td><td><strong>Doğrulandı</strong></td><td>VIO üzerinde FMEA + gevşek bağlı EKF tabanlı hata toleranslı GNSS/VINS/IMU füzyon mimarisi.</td></tr>
-      <tr><td>Doğrulama ortamı</td><td><strong>Doğrulandı</strong></td><td>MATLAB sentetik veri setleriyle temel VO ve VINS yöntemlerine karşı gürbüzlük değerlendirmesi.</td></tr>
-      <tr><td>Kesin RMSE / maksimum hata tabloları</td><td><em>Erişilemedi</em></td><td>Cranfield DSpace Cloudflare koruması nedeniyle tam metin PDF indirilemedi; sayısal değer uydurulmadı.</td></tr>
-      <tr><td>Durum vektörü, FDI eşiği ve yaw hatası</td><td><em>Erişilemedi</em></td><td>Tam metin incelenmeden denklem veya yönelim (yaw) performansı raporlanamaz.</td></tr>
+      <tr><td>Jiroskop</td><td class="ctr">100 Hz</td><td>Sabit sürüklenme (Constant drift)</td><td class="num">2 °/saat</td></tr>
+      <tr><td>Jiroskop</td><td class="ctr">100 Hz</td><td>Rastgele yürüyüş (Random walk)</td><td class="num">0,053 °/√saat</td></tr>
+      <tr><td>İvmeölçer</td><td class="ctr">100 Hz</td><td>Sabit sapma (Constant bias)</td><td class="num">0,01 °/saat*</td></tr>
+      <tr><td>İvmeölçer</td><td class="ctr">100 Hz</td><td>Rastgele yürüyüş (temel model)</td><td class="num">Dikkate alınmadı**</td></tr>
     </tbody>
   </table>
+  <div class="note">
+    <strong>*Birim Notu:</strong> Orijinal makalenin Tablo 3'ünde ivmeölçer sabit sapması <code>0.01°\h</code> şeklinde basılmıştır; ivmeölçer sapmasının standart fiziksel birimi doğrusal ivmedir (m/s² veya mg).<br>
+    <strong>**Arıza Enjeksiyonu:</strong> Temel sensör modelinde yer almayan ivmeölçer rastgele yürüyüşü, deneyde ani arıza testi için tepeden tepeye <strong>2 m/s²</strong> gürültü olarak ayrıca eklenmiştir.
+  </div>
+
+  <h3>Tablo 4 — Gerçek Konumlandırma RMSE Sonuçları</h3>
+  <table>
+    <thead><tr><th>Konumlandırma Yöntemi</th><th class="num">RMSE (m)</th><th class="ctr">Özellik Eşleşme Hatası</th><th class="ctr">IMU Arızaları</th><th class="ctr">Ortam</th></tr></thead>
+    <tbody>
+      <tr><td>Visual Odometry (VO)</td><td class="num">4,67</td><td class="ctr">√</td><td class="ctr">—</td><td class="ctr">Dış mekân (outdoor)</td></tr>
+      <tr><td><strong>Önerilen VIO (EKF / ESKF)</strong></td><td class="num"><strong>0,5974</strong></td><td class="ctr"><strong>√</strong></td><td class="ctr"><strong>√</strong></td><td class="ctr"><strong>Dış mekân (outdoor)</strong></td></tr>
+      <tr><td>VINS-MSCKF [14]</td><td class="num">0,56</td><td class="ctr">—</td><td class="ctr">√</td><td class="ctr">İç mekân (indoor)</td></tr>
+      <tr><td>VIO [10]</td><td class="num">0,641</td><td class="ctr">—</td><td class="ctr">—</td><td class="ctr">Dış mekân (outdoor)</td></tr>
+    </tbody>
+  </table>
+  <p>Sonuçlar, tek başına VO'da sürüklenme ve eşleşme hatasıyla <strong>4,67 m</strong> olan RMSE'nin IMU füzyonuyla <strong>0,5974 m</strong>'ye indiğini (<strong>%87,21 hata azalışı</strong>) göstermektedir. Karşılaştırılan VIO [10] çalışmasında (EuRoC üzerinde VINS-Mono 0,646 m, OKVIS 1,147 m, VIO 0,641 m) VO'nun sürüklenmesiz olduğu varsayılırken, bu bildiride uzun menzilli VO sürüklenmesi ve IMU arızası aynı anda varken dış mekân senaryosunda 0,5974 m doğruluğa ulaşılmıştır.</p>
 </section>
 
 <section id="bridge">
   <small>04 &nbsp;/&nbsp; OKUMA ZİNCİRİ VE İHA YÖN BULMA BAĞLAMI</small>
   <h2>POSNAV 2022'den Aerospace 2023'e (Yayın 7) nasıl evrildi?</h2>
-  <p>Bu bildiri, Cranfield grubunun kentsel İHA navigasyonu yol haritasında ilk yapı taşıdır. İki çalışmayı yan yana koymak mimari ilerlemeyi netleştirir:</p>
+  <p>Bu bildiri, Cranfield grubunun kentsel İHA navigasyonu yol haritasında ilk yapı taşıdır. İki çalışmayı tam metin bulgularıyla yan yana koymak mimari ilerlemeyi netleştirir:</p>
   <table>
-    <thead><tr><th>Boyut</th><th>Yayın 8 (POSNAV 2022 — Özet)</th><th>Yayın 7 (Aerospace 2023 — Tam Metin)</th></tr></thead>
+    <thead><tr><th>Boyut</th><th>Yayın 8 (POSNAV 2022 — Tam Metin)</th><th>Yayın 7 (Aerospace 2023 — Tam Metin)</th></tr></thead>
     <tbody>
-      <tr><td>Arıza analizi</td><td>VIO üzerinde FMEA ile görsel arıza önceliklendirme</td><td>Genişletilmiş hata ağacı + 4 bölge (Zone 1–4) sınıflandırması</td></tr>
-      <tr><td>Filtre mimarisi</td><td>Gevşek bağlı EKF tabanlı çoklu sensör füzyonu</td><td>Federe mimari: Alt-Filtre 1 (GRU-ESKF VIO) + Alt-Filtre 2 (GNSS/IMU EKF) + Global EKF</td></tr>
-      <tr><td>Yapay zekâ katkısı</td><td>Klasik hata toleranslı füzyon çerçevesi</td><td>VO konum hatasını (ΔP<sub>VO</sub>) öngören GRU modülü</td></tr>
-      <tr><td>Yön (yaw) ve belirsizlik</td><td>Tam metin erişimi olmadığından doğrulanamadı</td><td>Konum RMSE raporlandı; yaw ve kovaryans kalibrasyonu açık kaldı</td></tr>
+      <tr><td>Arıza analizi</td><td>FTA tabanlı FMEA: 11 VIO (Tablo 1) + 5 IMU (Tablo 2) arıza kipi</td><td>Genişletilmiş hata ağacı + 4 bölge (Zone 1–4) sınıflandırması</td></tr>
+      <tr><td>Görsel hat ve filtre</td><td>Stereo ORB + RANSAC + Denklem (1) + gevşek bağlı EKF (<code>insfilterErrorState</code>)</td><td>Federe mimari: Alt-Filtre 1 (GRU-ESKF VIO) + Alt-Filtre 2 (GNSS/IMU EKF) + Global EKF</td></tr>
+      <tr><td>Yapay zekâ katkısı</td><td>Klasik hata-durumu füzyonu (yapay sinir ağı yok)</td><td>VO konum hatasını (ΔP<sub>VO</sub>) öngören GRU modülü</td></tr>
+      <tr><td>Doğrulanan RMSE</td><td>VO: 4,67 m → Önerilen VIO: <strong>0,5974 m</strong> (%87,21 düşüş, dış mekân)</td><td>Deney 1: 3,1 m → 0,7 m; Deney 2: 10,1 m → 1,3 m; EuRoC MH05: 0,66 m</td></tr>
     </tbody>
   </table>
 </section>
@@ -185,8 +249,8 @@ footer{padding:26px 0 40px;font-size:15px;overflow-wrap:anywhere}
 </section>
 
 <footer>
-  <strong>Kaynak:</strong> Tabassum, T.E.; Petrunin, I.; Rana, Z. (2022). <em>A Fault Tolerant Multi-Sensor Fusion Navigation System for Drone in Urban Environment</em>. POSNAV 2022 (DGON, Berlin, Kasım 2022). <a href="https://dspace.lib.cranfield.ac.uk/server/api/core/bitstreams/28e64257-031a-4d06-a607-76ff8143776f/content" target="_blank" rel="noopener">Cranfield DSpace bağlantısı</a>.<br>
-  <strong>Erişim ve Lisans Notu:</strong> Tam metin anti-bot koruması nedeniyle indirilemediğinden bu sayfa <strong>ÖZET</strong> olarak etiketlenmiştir; belge içi lisans metni doğrulanamamıştır. Bölüm 01 ve 02'deki simülatörler genel navigasyon/FMEA teorisinden türetilmiş eğitsel örneklerdir.
+  <strong>Kaynak:</strong> Tabassum, T. E.; Petrunin, I.; Rana, Z. (2022). <em>A Fault Tolerant Multi-Sensor Fusion Navigation System for Drone in Urban Environment</em>. POSNAV 2022 (DGON, Berlin, 3–4 Kasım 2022). <a href="https://dspace.lib.cranfield.ac.uk/handle/1826/18740" target="_blank" rel="noopener">Cranfield DSpace kaydı</a>.<br>
+  <strong>Erişim ve Lisans Notu:</strong> Tam metin Cranfield DSpace (Author Accepted Manuscript, CC BY-NC 4.0) üzerinden doğrulanmıştır. Tablo 1–4 ve Denklem (1) bildirinin özgün verileridir; Bölüm 01'deki Ki-kare ve Bölüm 02'deki RPN araçları kavramları pekiştiren etkileşimli modellerdir.
 </footer>
 </main>
 
@@ -222,7 +286,7 @@ $('pJump').onclick=()=>{$('nu').value=4.5;$('sd').value=1.0;$('th').value=6.6;ru
 runFdi();
 
 // Lab 2: FMEA RPN
-const modes=[[8,8,7],[9,8,5],[5,7,8],[7,9,6]];
+const modes=[[8,8,7],[7,9,6],[6,8,8],[7,7,5]];
 function runRpn(){
   const o=Number($('oR').value), s=Number($('sR').value), d=Number($('dR').value);
   const rpn=o*s*d;
@@ -244,15 +308,15 @@ runRpn();
 
 // Quiz
 const qs=[
-  ['1. Bu rehber neden “ÖZET” olarak etiketlenmiştir?',
-   ['Yazarlar yalnızca özet yayımladığı için','Cranfield DSpace bağlantısı anti-bot koruması arkasında olduğundan tam metin indirilemediği ve veri uydurulmadığı için','Makale GNSS içermediği için'],1,
-   'Erişilemeyen tam metin için sayısal sonuç veya denklem uydurmak bilimsel dürüstlüğe aykırıdır; yalnızca doğrulanmış özet sunulur.'],
-  ['2. Ki-kare yenilik testinde (γ = ν² / S) ani büyük bir GNSS NLOS sıçraması ile yavaş artan görsel sürüklenme arasındaki temel fark nedir?',
-   ['Ani sıçrama tek adımda eşiği aşarken, yavaş sürüklenme her adımda eşiğin altında kalıp filtreye sızabilir','Yavaş sürüklenme her zaman ilk adımda yakalanır','Ki-kare testi yalnızca IMU için çalışır'],0,
-   'Anlık yenilik eşiği basamak (step) arızalarında etkilidir; rampa (ramp) sürüklenmelerinde zamansal birikim veya öğrenme tabanlı telafi gerekir.'],
-  ['3. FMEA analizinde RPN puanı hangi üç bileşenin çarpımıyla hesaplanır?',
-   ['Hız × İvme × Süre','Olasılık (O) × Şiddet (S) × Tespit Zorluğu (D)','RMSE × Kovaryans × Frekans'],1,
-   'FMEA risk önceliklendirmesi Olasılık, Etki Şiddeti ve Tespit Edilebilirlik/Zorluğu bileşenlerini birleştirir.'],
+  ['1. MATLAB kentsel kanyon simülasyonunda önerilen EKF-VIO füzyonu, tek başına VO\'ya kıyasla konum RMSE\'sini nasıl değiştirdi?',
+   ['4,67 m\'den 0,5974 m\'ye indirerek %87,21 hata azalışı sağladı','0,56 m\'den 4,67 m\'ye yükseltti','Yalnızca iç mekânda 0,641 m verdi'],0,
+   'Tablo 4\'e göre özellik eşleşme hatası ve 2 m/s² IMU gürültüsü altında RMSE 4,67 m\'den 0,5974 m\'ye (%87,21 düşüş) inmiştir.'],
+  ['2. Bildiride stereo VO hattı hangi özellik çıkarıcı, eşleştirme süzgeci ve MATLAB filtre fonksiyonuyla kurulmuştur?',
+   ['SIFT + ICP + particleFilter','ORB + RANSAC + insfilterErrorState','Harris + UKF + slamMap'],1,
+   'Bölüm 3.1 ve 4.1\'de ORB özellik noktaları [11], RANSAC [4] ve MATLAB insfilterErrorState fonksiyonunun kullanıldığı belirtilir.'],
+  ['3. FMEA analizinde (Tablo 1–2) kentsel kanyonda en yüksek riskli görsel arıza olarak hangisi öne çıkarılmıştır?',
+   ['Özellik çıkarım ve eşleşme hatası','Yalnızca pil voltajı düşüşü','Lidar tarama frekansı artışı'],0,
+   'FTA tabanlı FMEA sonucunda özellik çıkarım/eşleşme hatası en yüksek riskli görsel arıza kipi seçilip Denklem (1) ile modellenmiştir.'],
   ['4. POSNAV 2022 bildirisi (Yayın 8) ile Aerospace 2023 makalesi (Yayın 7) arasındaki en belirgin mimari fark nedir?',
    ['Aerospace 2023 makalesinde FMEA tabanlı yapıya GRU hata telafisi ve federe ESKF mimarisi eklenmiştir','İkisi tamamen farklı araştırma gruplarına aittir','POSNAV 2022 yalnızca sualtı araçları içindir'],0,
    'Her iki çalışma da Cranfield Üniversitesindeki Tabassum, Petrunin ve Rana ekibine aittir; 2023 makalesi GRU-ESKF ve federe füzyonla genişletilmiştir.']
