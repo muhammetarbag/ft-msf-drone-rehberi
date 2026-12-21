@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FT-MSF Drone (Özet) • Kentsel Hata Toleranslı Füzyon Rehberi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:#172e36;font:17px/1.65 system-ui,-apple-system,sans-serif}
+main,header{max-width:1100px;margin:auto;padding:22px 30px}
+header,nav,label,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #bccac7;font:600 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+nav{justify-content:start;gap:20px;padding:12px 0 22px;font:600 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+a,small,output{color:#006559;font-weight:650}
+a{text-underline-offset:4px}
+small{font:600 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.12;margin:12px 0 18px}
+h1{font:normal clamp(36px,5.6vw,66px)/1.06 Georgia,"Times New Roman",serif;max-width:960px}
+h2{font-size:clamp(24px,3.6vw,36px)}
+p{max-width:78ch}
+section{padding:38px 0;border-bottom:1px solid #b5c8c4}
+article{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);gap:28px;align-items:center;background:#112f39;color:#f3faf8;padding:clamp(16px,3vw,30px);border-radius:16px;margin:22px 0}
+article output,article small{color:#84edd1}
+article b{color:#ffb57e}
+article hr{border:0;border-top:1px solid #2e535e;margin:14px 0}
+article label{justify-content:space-between;width:100%}
+svg{display:block;width:100%;height:auto}
+input[type=range]{width:100%;margin:6px 0 16px;accent-color:#4ddcb7}
+button,select{font:inherit;max-width:100%;padding:8px 12px;border:1px solid #8fb6ae;border-radius:7px;background:#fff;color:#133640;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#bbf3e0;border-color:#0b6b5e}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d87538;outline-offset:2px}
+.warn{background:#fdf0e6;border:2px solid #d36d34;border-left:6px solid #d36d34;padding:16px 20px;margin:18px 0;border-radius:6px}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font:600 12px/1.5 ui-monospace,monospace;vertical-align:middle}
+.badge.ozet{background:#f8d9c4;color:#8c3300}
+.badge.sim{background:#f8e5d6;color:#9e4714}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.cards div{background:#e3eeea;padding:16px;border-top:3px solid #23746b;border-radius:4px}
+.cards strong{display:block;font-size:19px;margin-bottom:4px;color:#0e333a}
+.formula{background:#e4efea;padding:14px 16px;border-radius:6px;overflow-wrap:anywhere;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;margin:14px 0}
+.flow{font:15px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px 0 6px;border-top:1px solid #416772;margin-top:10px}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #d2dad6;text-align:left;padding:10px 6px}
+details{background:#fff;border:1px solid #d3dedb;border-radius:6px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:650}
+.qbox{background:#fff;border:1px solid #d3dedb;border-radius:8px;padding:16px 18px;margin:12px 0}
+.qbox p{margin:0 0 10px}
+.qbox .ans{margin:10px 0 0;font-size:15px;color:#1c474f}
+footer{padding:26px 0 40px;font-size:15px;overflow-wrap:anywhere}
+@media(max-width:740px){
+  article,.cards{grid-template-columns:1fr;gap:14px}
+  main,header{padding:16px}
+  nav{gap:10px}
+  section{padding:26px 0}
+  body{font-size:16px}
+  th,td{padding:8px 3px;font-size:13px}
+  header{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <span>UÇUŞ DEFTERİ &nbsp;/&nbsp; YAYIN 08 <span class="badge ozet">ÖZET</span></span>
+  <a href="https://dspace.lib.cranfield.ac.uk/server/api/core/bitstreams/28e64257-031a-4d06-a607-76ff8143776f/content" target="_blank" rel="noopener">Cranfield Kaydı ↗</a>
+</header>
+
+<main>
+<section>
+  <small>YAYIN 08 &nbsp;/&nbsp; POSNAV 2022 · TABASSUM, PETRUNİN, RANA · ÖZET REHBERİ</small>
+  <h1>Kentsel kanyonda hata toleranslı çoklu sensör füzyonu</h1>
+  <div class="warn">
+    <strong>Erişim Kapsamı — Yalnızca Doğrulanmış Özet:</strong> Cranfield DSpace PDF bağlantısı Cloudflare anti-bot doğrulamasıyla korunduğu ve başka açık erişimli resmi kopyası bulunamadığı için tam metne otomatik erişilememiştir. Bu rehberde <strong>makaleye ait hiçbir sayısal tablo veya denklem uydurulmamıştır</strong>. Aşağıdaki etkileşimli deneyler, makalenin ele aldığı <em>FMEA</em> ve <em>hata tespit/izolasyon (FDI)</em> ilkelerini öğreten genel teori tabanlı <strong>eğitsel modellerdir</strong>.
+  </div>
+  <p>Tabassum, Petrunin ve Rana (POSNAV 2022, Berlin), kentsel ortamlarda GNSS çoklu yol (multipath) ve görüş hattı dışı (NLOS) engellemeler altında İHA navigasyonunu güvenceye almak için VIO üzerinde <strong>FMEA</strong> yürütmüş ve gevşek bağlı <strong>EKF tabanlı hata toleranslı çoklu sensör füzyonu</strong> önermiştir. Bu bildiri, aynı grubun 2023'te <em>Aerospace</em> dergisinde yayımladığı <a href="https://muhammetarbag.github.io/gru-kf-vio-rehberi/">Yayın 7 (GRU-ESKF VIO)</a> çalışmasının öncülüdür.</p>
+  <nav>
+    <a href="#fdi">01 FDI yenilik testi</a>
+    <a href="#fmea">02 FMEA RPN matrisi</a>
+    <a href="#scope">03 Doğrulanan vs. eksik</a>
+    <a href="#bridge">04 Yayın 7 bağlantısı</a>
+    <a href="#quiz">05 Sınav</a>
+  </nav>
+  <div class="cards">
+    <div><strong>01 / Kentsel GNSS Kırılganlığı</strong>Yüksek binalar uydu görünürlüğünü keser; multipath ve NLOS sahte konum sıçramaları üretir.</div>
+    <div><strong>02 / VIO FMEA Önceliklendirme</strong>Görsel özellik çıkarımı ve eşleştirme hataları, aydınlatma ve doku değişiminde ana arıza kaynağıdır.</div>
+    <div><strong>03 / Hata Toleranslı EKF</strong>Gevşek bağlı EKF çerçevesinde GNSS/VINS/IMU arızalarının tespiti ve yalıtılması hedeflenir.</div>
+  </div>
+</section>
+
+<section id="fdi">
+  <small>01 &nbsp;/&nbsp; GENEL FİLTRE TEORİSİ &nbsp; <span class="badge sim">Eğitsel Sayısal Model</span></small>
+  <h2>Ki-kare yenilik testi ile arızalı ölçümü yakalamak</h2>
+  <p>Hata toleranslı bir EKF'de her yeni ölçüm (ör. VO veya GNSS konumu) filtreye alınmadan önce <strong>yenilik (innovation)</strong> vektörü <code>ν = z − Hx̂⁻</code> ile sınanır. Normalize yenilik karesi (NIS) <code>γ = ν² / S</code> belirli bir <code>χ²</code> eşiğini aşarsa ölçüm arızalı sayılır ve izole edilir. Aşağıda eşik, ölçüm sapması ve beklenen gürültü arasındaki <em>yanlış alarm / kaçırılan arıza</em> dengesini deneyebilirsin.</p>
+  <article>
+    <div>
+      <small>YENİLİK TESTİ &nbsp;/&nbsp; γ = ν² / S vs. EŞİK</small>
+      <svg viewBox="0 0 420 170" id="fdiPlot" role="img" aria-label="NIS istatistiği ve eşik karşılaştırması"></svg>
+      <div class="flow" id="fdiSteps"></div>
+      <b id="fdiRes" aria-live="polite"></b>
+    </div>
+    <div>
+      <label>Ölçüm sapması |ν| (m) <output id="nuV"></output></label>
+      <input type="range" id="nu" min="0" max="8" step="0.1" value="2.8">
+      <label>Yenilik standart sapması √S (m) <output id="sdV"></output></label>
+      <input type="range" id="sd" min="0.4" max="3.0" step="0.1" value="1.0">
+      <label>χ² eşiği (1 serbestlik derecesi) <output id="thV"></output></label>
+      <input type="range" id="th" min="2.0" max="12.0" step="0.2" value="6.6">
+      <div class="flex">
+        <button type="button" id="pSlow">Yavaş sürüklenme</button>
+        <button type="button" id="pJump">Ani NLOS sıçraması</button>
+      </div>
+    </div>
+  </article>
+  <div class="formula">
+    Yenilik: ν<sub>k</sub> = z<sub>k</sub> − H x̂<sub>k|k−1</sub> &nbsp;|&nbsp; Yenilik kovaryansı: S<sub>k</sub> = H P<sub>k|k−1</sub> Hᵀ + R<sub>k</sub> &nbsp;|&nbsp; Test istatistiği: γ<sub>k</sub> = ν<sub>k</sub>ᵀ S<sub>k</sub>⁻¹ ν<sub>k</sub> &gt; T<sub>χ²</sub>
+  </div>
+  <details>
+    <summary>Yavaş artan (ramp) görsel sürüklenme neden ki-kare testinden kaçabilir?</summary>
+    <p>Anlık <code>χ²</code> testi tek bir zaman adımındaki büyük sıçramaları (ör. +5 m GNSS NLOS) kolayca yakalar. Ancak görsel özellik eşleşme hatası her karede 0,15 m gibi küçük ve tutarlı bir sapma eklerse <code>γ<sub>k</sub></code> eşiğin altında kalır; filtre bu sapmayı yavaşça durum kestirimine sindirir. İşte 2023 makalesinde (Yayın 7) zamansal geçmişi izleyen GRU'nun eklenme gerekçesi budur.</p>
+  </details>
+</section>
+
+<section id="fmea">
+  <small>02 &nbsp;/&nbsp; FMEA RİSK ÖNCELİKLENDİRME &nbsp; <span class="badge sim">Eğitsel RPN Hesaplayıcı</span></small>
+  <h2>Hangi arıza kipine önce önlem alınır?</h2>
+  <p>FMEA'da her arıza kipi üç 1–10 arası puanla değerlendirilir: <strong>Olasılık (O)</strong>, <strong>Şiddet (S)</strong> ve <strong>Tespit Zorluğu (D)</strong>. Risk Öncelik Sayısı <code>RPN = O × S × D</code> (maksimum 1000) yüksek olan kipler sistem mimarisinde ilk hedeflenir. Aşağıdaki puanlar öğretici örnektir (makalenin özgün RPN tablosu tam metin erişimi olmadığından doğrulanmamıştır).</p>
+  <article>
+    <div>
+      <small>SEÇİLİ ARIZA KİPİ &nbsp;/&nbsp; RPN ÇUBUĞU</small>
+      <svg viewBox="0 0 420 120" id="rpnPlot" role="img" aria-label="RPN risk göstergesi"></svg>
+      <div class="flow" id="rpnText"></div>
+      <b id="rpnLevel" aria-live="polite"></b>
+    </div>
+    <div>
+      <label for="modeSel">Örnek İHA arıza kipi</label>
+      <select id="modeSel" style="width:100%;margin:6px 0 14px">
+        <option value="0">VO özellik eşleşme hatası (gölge/parlama)</option>
+        <option value="1">GNSS kentsel NLOS / çoklu yol sıçraması</option>
+        <option value="2">IMU jiroskop sapma (bias) sürüklenmesi</option>
+        <option value="3">Dokusuz duvar — özellik çıkarım kaybı</option>
+      </select>
+      <label>Olasılık (O) <output id="oV"></output></label>
+      <input type="range" id="oR" min="1" max="10" step="1" value="8">
+      <label>Etki Şiddeti (S) <output id="sV"></output></label>
+      <input type="range" id="sR" min="1" max="10" step="1" value="8">
+      <label>Tespit Zorluğu (D) <output id="dV"></output></label>
+      <input type="range" id="dR" min="1" max="10" step="1" value="7">
+    </div>
+  </article>
+</section>
+
+<section id="scope">
+  <small>03 &nbsp;/&nbsp; ŞEFFAF ERİŞİM VE DOĞRULAMA TABLOSU</small>
+  <h2>Bu bildiri hakkında ne biliyoruz, neyi bilmiyoruz?</h2>
+  <table>
+    <thead><tr><th>Başlık</th><th>Durum</th><th>Açıklama</th></tr></thead>
+    <tbody>
+      <tr><td>Künye ve yazarlar</td><td><strong>Doğrulandı</strong></td><td>Tabassum, T.E.; Petrunin, I.; Rana, Z. (Cranfield Univ.), POSNAV 2022, Berlin, Kasım 2022.</td></tr>
+      <tr><td>Problem ve odak</td><td><strong>Doğrulandı</strong></td><td>Kentsel kanyonlarda GNSS multipath/NLOS altında İHA için hata toleranslı çoklu sensör navigasyonu.</td></tr>
+      <tr><td>Yöntem omurgası</td><td><strong>Doğrulandı</strong></td><td>VIO üzerinde FMEA + gevşek bağlı EKF tabanlı hata toleranslı GNSS/VINS/IMU füzyon mimarisi.</td></tr>
+      <tr><td>Doğrulama ortamı</td><td><strong>Doğrulandı</strong></td><td>MATLAB sentetik veri setleriyle temel VO ve VINS yöntemlerine karşı gürbüzlük değerlendirmesi.</td></tr>
+      <tr><td>Kesin RMSE / maksimum hata tabloları</td><td><em>Erişilemedi</em></td><td>Cranfield DSpace Cloudflare koruması nedeniyle tam metin PDF indirilemedi; sayısal değer uydurulmadı.</td></tr>
+      <tr><td>Durum vektörü, FDI eşiği ve yaw hatası</td><td><em>Erişilemedi</em></td><td>Tam metin incelenmeden denklem veya yönelim (yaw) performansı raporlanamaz.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="bridge">
+  <small>04 &nbsp;/&nbsp; OKUMA ZİNCİRİ VE İHA YÖN BULMA BAĞLAMI</small>
+  <h2>POSNAV 2022'den Aerospace 2023'e (Yayın 7) nasıl evrildi?</h2>
+  <p>Bu bildiri, Cranfield grubunun kentsel İHA navigasyonu yol haritasında ilk yapı taşıdır. İki çalışmayı yan yana koymak mimari ilerlemeyi netleştirir:</p>
+  <table>
+    <thead><tr><th>Boyut</th><th>Yayın 8 (POSNAV 2022 — Özet)</th><th>Yayın 7 (Aerospace 2023 — Tam Metin)</th></tr></thead>
+    <tbody>
+      <tr><td>Arıza analizi</td><td>VIO üzerinde FMEA ile görsel arıza önceliklendirme</td><td>Genişletilmiş hata ağacı + 4 bölge (Zone 1–4) sınıflandırması</td></tr>
+      <tr><td>Filtre mimarisi</td><td>Gevşek bağlı EKF tabanlı çoklu sensör füzyonu</td><td>Federe mimari: Alt-Filtre 1 (GRU-ESKF VIO) + Alt-Filtre 2 (GNSS/IMU EKF) + Global EKF</td></tr>
+      <tr><td>Yapay zekâ katkısı</td><td>Klasik hata toleranslı füzyon çerçevesi</td><td>VO konum hatasını (ΔP<sub>VO</sub>) öngören GRU modülü</td></tr>
+      <tr><td>Yön (yaw) ve belirsizlik</td><td>Tam metin erişimi olmadığından doğrulanamadı</td><td>Konum RMSE raporlandı; yaw ve kovaryans kalibrasyonu açık kaldı</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="quiz">
+  <small>05 &nbsp;/&nbsp; AÇIKLAMALI SINAV</small>
+  <h2>Kavram kontrolü &nbsp; <output id="scoreOut">0 / 4 doğru</output></h2>
+  <div id="quizBox"></div>
+</section>
+
+<footer>
+  <strong>Kaynak:</strong> Tabassum, T.E.; Petrunin, I.; Rana, Z. (2022). <em>A Fault Tolerant Multi-Sensor Fusion Navigation System for Drone in Urban Environment</em>. POSNAV 2022 (DGON, Berlin, Kasım 2022). <a href="https://dspace.lib.cranfield.ac.uk/server/api/core/bitstreams/28e64257-031a-4d06-a607-76ff8143776f/content" target="_blank" rel="noopener">Cranfield DSpace bağlantısı</a>.<br>
+  <strong>Erişim ve Lisans Notu:</strong> Tam metin anti-bot koruması nedeniyle indirilemediğinden bu sayfa <strong>ÖZET</strong> olarak etiketlenmiştir; belge içi lisans metni doğrulanamamıştır. Bölüm 01 ve 02'deki simülatörler genel navigasyon/FMEA teorisinden türetilmiş eğitsel örneklerdir.
+</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), f=(x,d=2)=>Number(x).toFixed(d).replace('.',',');
+
+// Lab 1: Chi-square FDI
+function runFdi(){
+  const nu=Number($('nu').value), sd=Number($('sd').value), th=Number($('th').value);
+  $('nuV').textContent=f(nu,1)+' m';
+  $('sdV').textContent=f(sd,1)+' m';
+  $('thV').textContent=f(th,1);
+  const S=sd*sd, gamma=(nu*nu)/S;
+  const fault=gamma>th;
+  const mx=Math.max(15, th*1.4, gamma*1.1);
+  const bx=v=>30+Math.min(1,v/mx)*350;
+  $('fdiPlot').innerHTML=
+    `<rect x="30" y="54" width="350" height="32" rx="4" fill="#1e4652"/>`+
+    `<rect x="30" y="54" width="${Math.max(4,bx(gamma)-30)}" height="32" rx="4" fill="${fault?'#ff8d6b':'#4ddcb7'}"/>`+
+    `<line x1="${bx(th)}" y1="30" x2="${bx(th)}" y2="112" stroke="#ffb57e" stroke-width="2.5" stroke-dasharray="4 3"/>`+
+    `<text x="${Math.min(280,bx(th)-20)}" y="24" fill="#ffb57e" font-size="12">Eşik T = ${f(th,1)}</text>`+
+    `<text x="30" y="136" fill="#d9ece8" font-size="12">0</text>`+
+    `<text x="348" y="136" fill="#d9ece8" font-size="12">${f(mx,0)}</text>`+
+    `<text x="30" y="156" fill="${fault?'#ff8d6b':'#84edd1'}" font-size="13">γ = ${f(gamma,2)}</text>`;
+  $('fdiSteps').innerHTML=`S = (${f(sd,1)})² = ${f(S,2)} m² &nbsp;→&nbsp; γ = (${f(nu,1)})² / ${f(S,2)} = ${f(gamma,2)}`;
+  $('fdiRes').textContent=fault
+    ? 'ARIZA TESPİT EDİLDİ (γ > T): Ölçüm izole edilir, filtre yalnızca IMU/sağlam sensörle sürdürülür.'
+    : 'NORMAL KABUL EDİLDİ (γ ≤ T): Ölçüm EKF güncellemesine alınır.';
+}
+$('pSlow').onclick=()=>{$('nu').value=1.2;$('sd').value=1.0;$('th').value=6.6;runFdi();};
+$('pJump').onclick=()=>{$('nu').value=4.5;$('sd').value=1.0;$('th').value=6.6;runFdi();};
+['nu','sd','th'].forEach(id=>$(id).addEventListener('input',runFdi));
+runFdi();
+
+// Lab 2: FMEA RPN
+const modes=[[8,8,7],[9,8,5],[5,7,8],[7,9,6]];
+function runRpn(){
+  const o=Number($('oR').value), s=Number($('sR').value), d=Number($('dR').value);
+  const rpn=o*s*d;
+  $('oV').textContent=o; $('sV').textContent=s; $('dV').textContent=d;
+  const col=rpn>=400?'#ff8d6b':rpn>=200?'#ffb57e':'#4ddcb7';
+  $('rpnPlot').innerHTML=
+    `<rect x="20" y="34" width="380" height="30" rx="5" fill="#1e4652"/>`+
+    `<rect x="20" y="34" width="${Math.max(4,380*rpn/1000)}" height="30" rx="5" fill="${col}"/>`+
+    `<text x="20" y="92" fill="#d9ece8" font-size="12">RPN = ${rpn} / 1000</text>`;
+  $('rpnText').innerHTML=`RPN = O(${o}) × S(${s}) × D(${d}) = ${rpn}`;
+  $('rpnLevel').textContent=rpn>=400?'Yüksek öncelikli kritik kip: Mimari düzeyde yedeklilik/telafi şart.':rpn>=200?'Orta öncelik: İzleme ve eşik tabanlı izolasyon önerilir.':'Düşük öncelik: Standart filtre gürültü modeli yeterli olabilir.';
+}
+$('modeSel').onchange=()=>{
+  const [o,s,d]=modes[$('modeSel').selectedIndex];
+  $('oR').value=o;$('sR').value=s;$('dR').value=d;runRpn();
+};
+['oR','sR','dR'].forEach(id=>$(id).addEventListener('input',runRpn));
+runRpn();
+
+// Quiz
+const qs=[
+  ['1. Bu rehber neden “ÖZET” olarak etiketlenmiştir?',
+   ['Yazarlar yalnızca özet yayımladığı için','Cranfield DSpace bağlantısı anti-bot koruması arkasında olduğundan tam metin indirilemediği ve veri uydurulmadığı için','Makale GNSS içermediği için'],1,
+   'Erişilemeyen tam metin için sayısal sonuç veya denklem uydurmak bilimsel dürüstlüğe aykırıdır; yalnızca doğrulanmış özet sunulur.'],
+  ['2. Ki-kare yenilik testinde (γ = ν² / S) ani büyük bir GNSS NLOS sıçraması ile yavaş artan görsel sürüklenme arasındaki temel fark nedir?',
+   ['Ani sıçrama tek adımda eşiği aşarken, yavaş sürüklenme her adımda eşiğin altında kalıp filtreye sızabilir','Yavaş sürüklenme her zaman ilk adımda yakalanır','Ki-kare testi yalnızca IMU için çalışır'],0,
+   'Anlık yenilik eşiği basamak (step) arızalarında etkilidir; rampa (ramp) sürüklenmelerinde zamansal birikim veya öğrenme tabanlı telafi gerekir.'],
+  ['3. FMEA analizinde RPN puanı hangi üç bileşenin çarpımıyla hesaplanır?',
+   ['Hız × İvme × Süre','Olasılık (O) × Şiddet (S) × Tespit Zorluğu (D)','RMSE × Kovaryans × Frekans'],1,
+   'FMEA risk önceliklendirmesi Olasılık, Etki Şiddeti ve Tespit Edilebilirlik/Zorluğu bileşenlerini birleştirir.'],
+  ['4. POSNAV 2022 bildirisi (Yayın 8) ile Aerospace 2023 makalesi (Yayın 7) arasındaki en belirgin mimari fark nedir?',
+   ['Aerospace 2023 makalesinde FMEA tabanlı yapıya GRU hata telafisi ve federe ESKF mimarisi eklenmiştir','İkisi tamamen farklı araştırma gruplarına aittir','POSNAV 2022 yalnızca sualtı araçları içindir'],0,
+   'Her iki çalışma da Cranfield Üniversitesindeki Tabassum, Petrunin ve Rana ekibine aittir; 2023 makalesi GRU-ESKF ve federe füzyonla genişletilmiştir.']
+];
+const sc=new Map();
+qs.forEach(([q,opts,ok,why],idx)=>{
+  const div=document.createElement('div');
+  div.className='qbox';
+  div.innerHTML=`<p><strong>${q}</strong></p><div class="flex" style="justify-content:start">${opts.map(o=>`<button type="button">${o}</button>`).join('')}</div><p class="ans" aria-live="polite"></p>`;
+  $('quizBox').appendChild(div);
+  const btns=div.querySelectorAll('button'), ans=div.querySelector('.ans');
+  btns.forEach((b,j)=>b.onclick=()=>{
+    btns.forEach(t=>t.setAttribute('aria-pressed',t===b));
+    sc.set(idx,j===ok?1:0);
+    ans.textContent=(j===ok?'Doğru. ':'Yanlış. ')+why;
+    $('scoreOut').textContent=[...sc.values()].reduce((a,c)=>a+c,0)+' / '+qs.length+' doğru';
+  });
+});
+</script>
+</body>
+</html>
